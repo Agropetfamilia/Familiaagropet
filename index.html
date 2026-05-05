@@ -1,0 +1,406 @@
+```react
+import React, { useState } from 'react';
+import { 
+  Bus, 
+  Package, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  ShieldCheck, 
+  Clock, 
+  ThumbsUp,
+  Menu,
+  X,
+  ChevronRight
+} from 'lucide-react';
+
+export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-blue-200">
+      
+      {/* HEADER / NAVBAR */}
+      <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <div className="flex items-center space-x-2">
+              <div className="bg-blue-600 p-2 rounded-lg">
+                <Bus className="h-6 w-6 text-white" />
+              </div>
+              <span className="font-bold text-xl md:text-2xl text-blue-900 tracking-tight">
+                Moacir <span className="text-amber-500">Viagens</span>
+              </span>
+            </div>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex space-x-8">
+              <a href="#inicio" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">Início</a>
+              <a href="#sobre" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">Sobre Nós</a>
+              <a href="#servicos" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">Serviços</a>
+              <a href="#contato" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">Contato</a>
+            </nav>
+
+            {/* Desktop CTA */}
+            <div className="hidden md:flex">
+              <a 
+                href="#contato" 
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg flex items-center gap-2"
+              >
+                Fale Conosco
+              </a>
+            </div>
+
+            {/* Mobile menu button */}
+            <div className="md:hidden flex items-center">
+              <button 
+                onClick={toggleMenu}
+                className="text-slate-600 hover:text-blue-600 focus:outline-none"
+              >
+                {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t border-slate-100 px-2 pt-2 pb-4 space-y-1 shadow-lg absolute w-full">
+            <a href="#inicio" onClick={toggleMenu} className="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-blue-50">Início</a>
+            <a href="#sobre" onClick={toggleMenu} className="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-blue-50">Sobre Nós</a>
+            <a href="#servicos" onClick={toggleMenu} className="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-blue-50">Serviços</a>
+            <a href="#contato" onClick={toggleMenu} className="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-blue-50">Contato</a>
+          </div>
+        )}
+      </header>
+
+      {/* HERO SECTION */}
+      <section id="inicio" className="relative bg-blue-900 text-white overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=2021&q=80" 
+            alt="Viagem na estrada" 
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900/80 to-transparent"></div>
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 lg:py-40">
+          <div className="max-w-2xl">
+            <span className="inline-block py-1 px-3 rounded-full bg-blue-800/50 border border-blue-400/30 text-blue-200 text-sm font-semibold tracking-wider mb-6">
+              CONFORTO & AGILIDADE
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+              Sua jornada e suas encomendas em <span className="text-amber-400">boas mãos.</span>
+            </h1>
+            <p className="text-lg md:text-xl text-blue-100 mb-10 max-w-xl">
+              A Moacir Viagens & Encomendas oferece transporte seguro para passageiros e logística rápida para suas entregas. Compromisso com a sua satisfação do ponto de partida ao destino final.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <a href="#servicos" className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-8 py-4 rounded-full text-center transition-colors shadow-lg flex items-center justify-center gap-2">
+                Conheça os Serviços
+              </a>
+              <a href="#contato" className="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-8 py-4 rounded-full text-center transition-colors backdrop-blur-sm flex items-center justify-center gap-2">
+                Fazer um Orçamento <ChevronRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section id="sobre" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">Tradição e Segurança em cada quilômetro percorrido</h2>
+              <p className="text-slate-600 text-lg mb-6 leading-relaxed">
+                Fundada com o objetivo de conectar pessoas e negócios, a <strong>Moacir Viagens & Encomendas</strong> se orgulha de oferecer um serviço de transporte pautado na pontualidade, segurança e respeito aos nossos clientes.
+              </p>
+              <p className="text-slate-600 text-lg mb-8 leading-relaxed">
+                Seja para uma viagem confortável em família ou para garantir que sua encomenda chegue intacta e no prazo, nossa equipe está preparada para atender você com excelência.
+              </p>
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="bg-blue-100 p-3 rounded-full text-blue-600">
+                    <ShieldCheck className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-slate-900">Segurança Garantida</h4>
+                    <p className="text-sm text-slate-500">Veículos revisados e profissionais capacitados.</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="bg-amber-100 p-3 rounded-full text-amber-600">
+                    <Clock className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-slate-900">Pontualidade</h4>
+                    <p className="text-sm text-slate-500">Respeito rigoroso aos horários combinados.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="absolute inset-0 bg-blue-600 rounded-2xl transform translate-x-4 translate-y-4 opacity-20"></div>
+              <img 
+                src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                alt="Ônibus de viagem" 
+                className="relative rounded-2xl shadow-xl w-full object-cover h-[500px]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES SECTION */}
+      <section id="servicos" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Nossos Serviços</h2>
+            <p className="text-lg text-slate-600">
+              Soluções completas de transporte rodoviário para atender todas as suas necessidades com máxima eficiência.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Service Card 1: Viagens */}
+            <div className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-slate-100 group">
+              <div className="h-48 bg-blue-600 relative overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                  alt="Viagens e Turismo" 
+                  className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Bus className="w-20 h-20 text-white drop-shadow-md" />
+                </div>
+              </div>
+              <div className="p-8">
+                <h3 className="text-2xl font-bold text-slate-900 mb-3">Viagens de Passageiros</h3>
+                <p className="text-slate-600 mb-6 line-clamp-3">
+                  Oferecemos transporte rodoviário com conforto superior. Poltronas reclináveis, ar-condicionado e motoristas experientes para que sua viagem de turismo, negócios ou passeio seja perfeita e segura.
+                </p>
+                <ul className="space-y-2 mb-8">
+                  <li className="flex items-center text-slate-700">
+                    <ThumbsUp className="w-5 h-5 text-blue-500 mr-3" /> Fretamento para turismo
+                  </li>
+                  <li className="flex items-center text-slate-700">
+                    <ThumbsUp className="w-5 h-5 text-blue-500 mr-3" /> Excursões e eventos
+                  </li>
+                  <li className="flex items-center text-slate-700">
+                    <ThumbsUp className="w-5 h-5 text-blue-500 mr-3" /> Traslados municipais e estaduais
+                  </li>
+                </ul>
+                <a href="#contato" className="block w-full text-center bg-blue-50 text-blue-700 font-semibold py-3 rounded-lg hover:bg-blue-600 hover:text-white transition-colors">
+                  Solicitar Cotação
+                </a>
+              </div>
+            </div>
+
+            {/* Service Card 2: Encomendas */}
+            <div className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-slate-100 group">
+              <div className="h-48 bg-amber-500 relative overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                  alt="Entrega de Encomendas" 
+                  className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Package className="w-20 h-20 text-white drop-shadow-md" />
+                </div>
+              </div>
+              <div className="p-8">
+                <h3 className="text-2xl font-bold text-slate-900 mb-3">Envio de Encomendas</h3>
+                <p className="text-slate-600 mb-6 line-clamp-3">
+                  Sua encomenda entregue com agilidade e rastreabilidade. Coletamos e entregamos pacotes, documentos e cargas fracionadas com o máximo cuidado, garantindo a integridade do seu produto.
+                </p>
+                <ul className="space-y-2 mb-8">
+                  <li className="flex items-center text-slate-700">
+                    <ThumbsUp className="w-5 h-5 text-amber-500 mr-3" /> Entregas expressas
+                  </li>
+                  <li className="flex items-center text-slate-700">
+                    <ThumbsUp className="w-5 h-5 text-amber-500 mr-3" /> Transporte de documentos
+                  </li>
+                  <li className="flex items-center text-slate-700">
+                    <ThumbsUp className="w-5 h-5 text-amber-500 mr-3" /> Cargas fracionadas seguras
+                  </li>
+                </ul>
+                <a href="#contato" className="block w-full text-center bg-amber-50 text-amber-700 font-semibold py-3 rounded-lg hover:bg-amber-500 hover:text-white transition-colors">
+                  Solicitar Coleta
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section id="contato" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-blue-900 rounded-3xl overflow-hidden shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+              
+              {/* Contact Info */}
+              <div className="p-10 md:p-16 text-white flex flex-col justify-center">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">Pronto para viajar ou enviar sua encomenda?</h2>
+                <p className="text-blue-200 mb-10 text-lg">
+                  Entre em contato conosco agora mesmo. Nossa equipe está pronta para tirar suas dúvidas e oferecer a melhor cotação do mercado.
+                </p>
+
+                <div className="space-y-6">
+                  <div className="flex items-center">
+                    <div className="bg-blue-800 p-3 rounded-full mr-4">
+                      <Mail className="w-6 h-6 text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="text-blue-300 text-sm">E-mail</p>
+                      <a href="mailto:Moacirviagensencomendas@gmail.com" className="text-lg font-medium hover:text-amber-400 transition-colors break-all">
+                        Moacirviagensencomendas@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center">
+                    <div className="bg-blue-800 p-3 rounded-full mr-4">
+                      <ShieldCheck className="w-6 h-6 text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="text-blue-300 text-sm">CNPJ</p>
+                      <p className="text-lg font-medium">48.319.045/0001-50</p>
+                    </div>
+                  </div>
+
+                  {/* Placeholder for Phone/WhatsApp - Recommended to have on a business site */}
+                  <div className="flex items-center">
+                    <div className="bg-blue-800 p-3 rounded-full mr-4">
+                      <Phone className="w-6 h-6 text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="text-blue-300 text-sm">Atendimento via WhatsApp</p>
+                      <p className="text-lg font-medium italic text-blue-100">(Adicione seu número aqui)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contact Form Container (Visual/Mockup) */}
+              <div className="bg-slate-50 p-10 md:p-16 flex flex-col justify-center">
+                <h3 className="text-2xl font-bold text-slate-900 mb-6">Envie uma mensagem</h3>
+                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Nome Completo</label>
+                    <input 
+                      type="text" 
+                      className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all bg-white"
+                      placeholder="Seu nome"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 mb-1">E-mail</label>
+                      <input 
+                        type="email" 
+                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all bg-white"
+                        placeholder="seu@email.com"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 mb-1">Telefone / WhatsApp</label>
+                      <input 
+                        type="text" 
+                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all bg-white"
+                        placeholder="(00) 00000-0000"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Assunto</label>
+                    <select className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all bg-white text-slate-700">
+                      <option>Orçamento de Viagem</option>
+                      <option>Envio de Encomenda</option>
+                      <option>Dúvidas Gerais</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Mensagem</label>
+                    <textarea 
+                      rows="4" 
+                      className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all bg-white resize-none"
+                      placeholder="Como podemos ajudar?"
+                    ></textarea>
+                  </div>
+                  <button 
+                    type="submit"
+                    className="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-4 rounded-lg transition-colors shadow-md text-lg mt-2"
+                  >
+                    Enviar Mensagem
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+            
+            <div className="flex flex-col items-center md:items-start">
+              <div className="flex items-center space-x-2 mb-4">
+                <Bus className="h-6 w-6 text-amber-500" />
+                <span className="font-bold text-xl text-white tracking-tight">
+                  Moacir <span className="text-amber-500">Viagens</span>
+                </span>
+              </div>
+              <p className="text-slate-400 text-sm max-w-xs">
+                Sua melhor opção em transporte de passageiros e entrega rápida de encomendas. Segurança e pontualidade.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center md:items-start">
+              <h4 className="text-white font-semibold mb-4">Links Rápidos</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#inicio" className="hover:text-amber-400 transition-colors">Início</a></li>
+                <li><a href="#sobre" className="hover:text-amber-400 transition-colors">Sobre Nós</a></li>
+                <li><a href="#servicos" className="hover:text-amber-400 transition-colors">Nossos Serviços</a></li>
+                <li><a href="#contato" className="hover:text-amber-400 transition-colors">Contato</a></li>
+              </ul>
+            </div>
+
+            <div className="flex flex-col items-center md:items-start">
+              <h4 className="text-white font-semibold mb-4">Contato Legal</h4>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2 justify-center md:justify-start">
+                  <ShieldCheck className="w-4 h-4 text-slate-500" />
+                  CNPJ: 48.319.045/0001-50
+                </li>
+                <li className="flex items-center gap-2 justify-center md:justify-start">
+                  <Mail className="w-4 h-4 text-slate-500" />
+                  <a href="mailto:Moacirviagensencomendas@gmail.com" className="hover:text-amber-400 transition-colors break-all">
+                    Moacirviagensencomendas@gmail.com
+                  </a>
+                </li>
+              </ul>
+            </div>
+            
+          </div>
+          
+          <div className="pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+            <p>&copy; {new Date().getFullYear()} Moacir Viagens & Encomendas. Todos os direitos reservados.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+```
